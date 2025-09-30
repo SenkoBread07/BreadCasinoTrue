@@ -23,11 +23,14 @@ namespace AuthApp
 
         private void btnLogin_Click(object sender, RoutedEventArgs e)
         {
-            string login = txtLogin.Text;
-            string password = txtPassword.Password;
-            bool remember = chkRemember.IsChecked ?? false;
+            // Создаем новое окно казино
+            CasinoMainWindow casinoWindow = new CasinoMainWindow();
 
-            MessageBox.Show($"Логин: {login}\nПароль: {password}\nЗапомнить: {remember}");
+            // Показываем окно казино
+            casinoWindow.Show();
+
+            // Закрываем текущее окно авторизации
+            this.Close();
         }
 
         private void btnRegister_Click(object sender, RoutedEventArgs e)
